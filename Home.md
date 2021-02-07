@@ -239,6 +239,8 @@ public void render() {
 ![bvpTYjkPnG](https://user-images.githubusercontent.com/12948924/105906284-57782b80-5fd8-11eb-9a39-dbe54e57dc05.gif)  
 Note that when you're experimenting with variables, you may get strange errors about variables not existing even though you have clearly wrote them in the shader. That's because GDX strips variables that aren't directly used in the shader. You can avoid this headache by calling `ShaderProgram.pedantic = false;`
 
+### Switching Shaders
+
 What if you want the shader to only apply to certain textures? You can switch shaders between textures, applying the effect only to the peach. `null` is the default shader.
 ```java
 ...
@@ -254,6 +256,9 @@ batch.end();
 ![11HMGHpnkY](https://user-images.githubusercontent.com/12948924/106362397-7546d880-62d7-11eb-9929-58d22536b8aa.gif)
 
 ## GDX-VFX
+
+### Underwater
+
 Messing with shaders directly is all well and good, but it gets pretty hairy when you try to layer several effects on top of each other. Say you wanted to apply an underwater effect, tint it green, add some bloom, and make it look like a CRT. Now think about adding/removing those effects dynamically during gameplay. That would be pretty wild to code in a single fragment shader. Enter [GDX-VFX](https://github.com/crashinvaders/gdx-vfx#how-to-use). This library provides a wealth of commonly used shaders and a mechanism to automatically stack the effects. No more grotesque shader management. Follow the linked instructions to setup the lib and then copy the following example project.
 
 ```java
@@ -308,6 +313,8 @@ public class Core extends ApplicationAdapter {
 }
 ```
 ![bvpTYjkPnG](https://user-images.githubusercontent.com/12948924/105906284-57782b80-5fd8-11eb-9a39-dbe54e57dc05.gif)
+
+### Bloom
 
 Nice of them to include a water distortion effect, ehh? There are many different ones to toy with. Check out bloom, for example
 ```java
@@ -365,6 +372,8 @@ public class Core extends ApplicationAdapter {
 }
 ```
 ![161b9vDwMo](https://user-images.githubusercontent.com/12948924/105922054-ac26a100-5fee-11eb-814c-030ec9d27bfc.gif)
+
+### Combined
 
 Now combine them.
 ```java
@@ -426,6 +435,8 @@ public class Core extends ApplicationAdapter {
 }
 ```
 ![ahITZrmPRq](https://user-images.githubusercontent.com/12948924/106362906-3f572380-62da-11eb-8add-83a72a23f529.gif)
+
+### Layered
 
 How about bloom in the background and tripping balls foreground? The secret is that you have to make sure to enable blending: `vfxManager.setBlendingEnabled(true);`
 ```java
@@ -498,6 +509,8 @@ public class Core extends ApplicationAdapter {
 }
 ```
 ![4u3TaDnPXo](https://user-images.githubusercontent.com/12948924/106692612-a5b59d80-6589-11eb-80ff-639bb3b03a7a.gif)
+
+### Glitch
 
 These default effects are nice and cozy, but they're meant for general purpose use. Sometimes you'll want something more complicated. Something more specic to your game. This is how you make your own VFX compatible shader. Take this [glitch shader](https://www.shadertoy.com/view/MtXBDs), for example.
 ```glsl
