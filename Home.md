@@ -226,6 +226,7 @@ public void render() {
     
     time += Gdx.graphics.getDeltaTime();
     batch.setShader(shader);
+    shader.bind();
     shader.setUniformf("u_amount", 10);
     shader.setUniformf("u_speed", .5f);
     shader.setUniformf("u_time", time);
@@ -244,7 +245,6 @@ Note that when you're experimenting with variables, you may get strange errors a
 What if you want the shader to only apply to certain textures? You can switch shaders between textures, applying the effect only to the peach. `null` is the default shader.
 ```java
 ...
-batch.setShader(null);
 batch.begin();
 batch.draw(jungleTexture, 0, 0);
 batch.setShader(shader);
@@ -254,6 +254,7 @@ shader.setUniformf("u_time", time);
 batch.draw(peachTexture, Gdx.input.getX() - peachTexture.getWidth() / 2f,
         Gdx.graphics.getHeight() - Gdx.input.getY() - peachTexture.getHeight() / 2f);
 batch.end();
+batch.setShader(null);
 ...
 ```
 ![11HMGHpnkY](https://user-images.githubusercontent.com/12948924/106362397-7546d880-62d7-11eb-9929-58d22536b8aa.gif)
